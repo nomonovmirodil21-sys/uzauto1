@@ -1,0 +1,286 @@
+/* ==========================================================================
+   UZ AUTO MARKET — RESPONSIVE STYLESHEET
+   Desktop, Laptop, Tablet, Android Phone, iPhone
+   ========================================================================== */
+
+/* Large Laptops & Compact Desktops (<= 1200px) */
+@media (max-width: 1200px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .cars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-banner {
+    padding: 36px 34px;
+    gap: 24px;
+  }
+
+  .hero-float-top {
+    right: 8px;
+  }
+}
+
+/* Tablets & Small Laptops (<= 992px) */
+@media (max-width: 992px) {
+  .top-bar {
+    display: none;
+  }
+
+  .cars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hamburger-btn {
+    display: inline-flex;
+  }
+
+  .catalog-btn-wrap,
+  .nav-subbar {
+    display: none;
+  }
+
+  .header-main {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .search-wrap {
+    order: 4;
+    flex-basis: 100%;
+    min-width: 100%;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .action-label {
+    display: none;
+  }
+
+  .action-btn {
+    padding: 10px 12px;
+  }
+
+  .hero-banner {
+    grid-template-columns: 1fr;
+    padding: 30px 26px;
+  }
+
+  .hero-car-img {
+    height: 260px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-lower-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Landscape Phones & Large Smartphones (<= 768px) */
+@media (max-width: 768px) {
+  .cars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .section-block {
+    padding: 26px 0;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .catalog-toolbar {
+    padding: 12px 14px;
+  }
+
+  .toolbar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .select-group {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
+
+  .hero-floating-card {
+    display: none;
+  }
+
+  .hero-stats {
+    gap: 18px;
+  }
+
+  .modal-dialog {
+    border-radius: var(--radius-lg);
+    max-height: 94vh;
+  }
+
+  .detail-modal-content {
+    padding: 18px;
+  }
+
+  .detail-gallery-main {
+    height: 240px;
+  }
+
+  .detail-cta-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-item-row {
+    grid-template-columns: 80px 1fr;
+  }
+
+  .cart-item-controls {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+
+  .cart-footer-actions {
+    flex-direction: column;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Android & iPhone Portrait Screens (<= 520px) */
+@media (max-width: 520px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+  }
+
+  .brand-sub {
+    font-size: 0.65rem;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .action-btn {
+    padding: 8px 10px;
+  }
+
+  .hero-banner {
+    padding: 22px 16px;
+    border-radius: var(--radius-lg);
+  }
+
+  .hero-title {
+    font-size: 1.55rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+
+  .hero-car-img {
+    height: 195px;
+  }
+
+  .cars-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .car-card-media {
+    height: 200px;
+  }
+
+  .deals-banner-bar {
+    padding: 14px 16px;
+  }
+
+  .detail-specs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    max-width: none;
+  }
+
+  .scroll-top-btn {
+    bottom: 16px;
+    left: 14px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Extra-small iPhone SE / 360px devices */
+@media (max-width: 375px) {
+  .categories-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .category-card {
+    padding: 14px 10px;
+  }
+
+  .cat-pill {
+    padding: 6px 11px;
+    font-size: 0.8rem;
+  }
+}

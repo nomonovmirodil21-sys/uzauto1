@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UZ AUTO MARKET — O‘zbekiston avtomobillari uchun zamonaviy, qulay va premium avtomobil internet-do‘koni." />
+  <title>UZ AUTO MARKET — O‘zbekiston Avtomobillari Internet-Do‘koni</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-location"><i class="fa-solid fa-location-dot"></i> Toshkent va barcha viloyatlarga yetkazib berish</span>
+        <span class="top-divider">|</span>
+        <span class="top-badge"><i class="fa-solid fa-shield-halved"></i> Rasmiy kafolat va tekshirilgan avtomobillar</span>
+      </div>
+      <div class="top-bar-right">
+        <button type="button" class="top-link-btn" data-scroll-target="deals"><i class="fa-solid fa-bolt"></i> Bugungi aksiyalar</button>
+        <button type="button" class="top-link-btn" data-scroll-target="contact"><i class="fa-solid fa-headset"></i> +998 71 200 77 00</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER & NAVBAR -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <!-- Mobile Hamburger -->
+      <button type="button" class="hamburger-btn" id="mobileMenuOpenBtn" aria-label="Menyuni ochish" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- Logo -->
+      <a href="#home" class="brand-logo" id="logoBtn" aria-label="UZ AUTO MARKET Bosh sahifa">
+        <span class="brand-icon"><i class="fa-solid fa-car-side"></i></span>
+        <span class="brand-text">
+          <span class="brand-title">UZ AUTO</span>
+          <span class="brand-sub">MARKET</span>
+        </span>
+      </a>
+
+      <!-- Catalog Quick Dropdown Button (Uzum Market Style) -->
+      <div class="nav-dropdown-wrap catalog-btn-wrap">
+        <button type="button" class="katalog-btn" id="headerCatalogBtn" aria-expanded="false">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Kategoriyalar</span>
+          <i class="fa-solid fa-chevron-down chevron-icon"></i>
+        </button>
+        <div class="dropdown-menu mega-dropdown" id="headerCatalogDropdown">
+          <div class="dropdown-header">Avtomobil kategoriyalari</div>
+          <button type="button" class="dropdown-item" data-filter-category="all">
+            <i class="fa-solid fa-border-all"></i> Barcha avtomobillar <span class="item-count">20</span>
+          </button>
+          <button type="button" class="dropdown-item" data-filter-category="Sedan">
+            <i class="fa-solid fa-car"></i> Sedan <span class="item-count" data-cat-count="Sedan">0</span>
+          </button>
+          <button type="button" class="dropdown-item" data-filter-category="Hatchback">
+            <i class="fa-solid fa-car-rear"></i> Hatchback <span class="item-count" data-cat-count="Hatchback">0</span>
+          </button>
+          <button type="button" class="dropdown-item" data-filter-category="SUV">
+            <i class="fa-solid fa-truck-monster"></i> SUV <span class="item-count" data-cat-count="SUV">0</span>
+          </button>
+          <button type="button" class="dropdown-item" data-filter-category="Miniven">
+            <i class="fa-solid fa-van-shuttle"></i> Miniven <span class="item-count" data-cat-count="Miniven">0</span>
+          </button>
+          <button type="button" class="dropdown-item" data-filter-category="Oilaviy avtomobillar">
+            <i class="fa-solid fa-people-roof"></i> Oilaviy avtomobillar <span class="item-count" data-cat-count="Oilaviy avtomobillar">0</span>
+          </button>
+          <button type="button" class="dropdown-item" data-filter-category="Premium avtomobillar">
+            <i class="fa-solid fa-crown"></i> Premium avtomobillar <span class="item-count" data-cat-count="Premium avtomobillar">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-wrap" id="searchWrap">
+        <form class="search-form" id="searchForm" autocomplete="off">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Avtomobil nomi, yili yoki modelini qidiring (masalan: Cobalt, Malibu 2, Tracker)..."
+            aria-label="Avtomobil qidirish"
+          />
+          <button type="button" class="search-clear-btn hidden" id="searchClearBtn" aria-label="Qidiruvni tozalash">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button type="submit" class="search-submit-btn" aria-label="Qidirish">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+        <div class="search-suggestions hidden" id="searchSuggestions"></div>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="header-actions">
+        <!-- Profile / Auth -->
+        <button type="button" class="action-btn" id="profileBtn" aria-label="Profil va ro‘yxatdan o‘tish">
+          <span class="action-icon-wrap">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <span class="action-label" id="profileLabel">Kirish</span>
+        </button>
+
+        <!-- Favorites -->
+        <button type="button" class="action-btn" id="favoritesBtn" aria-label="Sevimlilar">
+          <span class="action-icon-wrap">
+            <i class="fa-regular fa-heart"></i>
+            <span class="badge-count hidden" id="favoritesCount">0</span>
+          </span>
+          <span class="action-label">Sevimlilar</span>
+        </button>
+
+        <!-- Cart (Top-right corner with numeric badge) -->
+        <button type="button" class="action-btn cart-action-btn" id="cartBtn" aria-label="Savatcha">
+          <span class="action-icon-wrap">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="badge-count cart-badge" id="cartCount">0</span>
+          </span>
+          <span class="action-label">Savatcha</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Secondary Navigation Bar -->
+    <nav class="nav-subbar" aria-label="Asosiy navigatsiya">
+      <div class="container nav-subbar-inner">
+        <ul class="nav-links" id="desktopNavLinks">
+          <li>
+            <a href="#home" class="nav-link active" data-nav="home">
+              <i class="fa-solid fa-house"></i> Bosh sahifa
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <a href="#catalog" class="nav-link" data-nav="catalog">
+              <i class="fa-solid fa-cars"></i> Avtomobillar <i class="fa-solid fa-angle-down"></i>
+            </a>
+            <div class="dropdown-menu nav-submenu">
+              <button type="button" class="dropdown-item" data-quick-section="catalog" data-sort="default">Barcha modellar (20 ta)</button>
+              <button type="button" class="dropdown-item" data-quick-section="bestsellers">Eng ko‘p sotilayotganlar</button>
+              <button type="button" class="dropdown-item" data-quick-section="new-cars">Yangi avtomobillar</button>
+              <button type="button" class="dropdown-item" data-quick-section="recommended">Tavsiya etilganlar</button>
+              <button type="button" class="dropdown-item" data-quick-section="popular">Mashhur avtomobillar</button>
+            </div>
+          </li>
+          <li class="nav-item-dropdown">
+            <a href="#categories" class="nav-link" data-nav="categories">
+              <i class="fa-solid fa-grid-2"></i> Kategoriyalar <i class="fa-solid fa-angle-down"></i>
+            </a>
+            <div class="dropdown-menu nav-submenu">
+              <button type="button" class="dropdown-item" data-filter-category="Sedan">Sedan</button>
+              <button type="button" class="dropdown-item" data-filter-category="Hatchback">Hatchback</button>
+              <button type="button" class="dropdown-item" data-filter-category="SUV">SUV</button>
+              <button type="button" class="dropdown-item" data-filter-category="Miniven">Miniven</button>
+              <button type="button" class="dropdown-item" data-filter-category="Oilaviy avtomobillar">Oilaviy avtomobillar</button>
+              <button type="button" class="dropdown-item" data-filter-category="Premium avtomobillar">Premium avtomobillar</button>
+            </div>
+          </li>
+          <li>
+            <a href="#deals" class="nav-link nav-link-accent" data-nav="deals">
+              <i class="fa-solid fa-tags"></i> Chegirmalar
+            </a>
+          </li>
+          <li>
+            <a href="#about" class="nav-link" data-nav="about">
+              <i class="fa-solid fa-circle-info"></i> Biz haqimizda
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-nav="contact">
+              <i class="fa-solid fa-phone-volume"></i> Aloqa
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-subbar-promo">
+          <span class="promo-pill"><i class="fa-solid fa-percent"></i> 0% Boshlang‘ich to‘lov imkoniyati (Demo)</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MOBILE DRAWER MENU -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobil menyu">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo">
+        <span class="brand-icon"><i class="fa-solid fa-car-side"></i></span>
+        <span class="brand-text">
+          <span class="brand-title">UZ AUTO</span>
+          <span class="brand-sub">MARKET</span>
+        </span>
+      </div>
+      <button type="button" class="drawer-close-btn" id="mobileMenuCloseBtn" aria-label="Menyuni yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="mobile-drawer-body">
+      <div class="mobile-nav-group">
+        <p class="mobile-group-title">Asosiy menyu</p>
+        <button type="button" class="mobile-nav-item" data-mobile-scroll="home"><i class="fa-solid fa-house"></i> Bosh sahifa</button>
+        <button type="button" class="mobile-nav-item" data-mobile-scroll="catalog"><i class="fa-solid fa-car"></i> Avtomobillar</button>
+        <button type="button" class="mobile-nav-item" data-mobile-scroll="categories"><i class="fa-solid fa-layer-group"></i> Kategoriyalar</button>
+        <button type="button" class="mobile-nav-item" data-mobile-scroll="deals"><i class="fa-solid fa-tags"></i> Chegirmalar</button>
+        <button type="button" class="mobile-nav-item" data-mobile-scroll="about"><i class="fa-solid fa-circle-info"></i> Biz haqimizda</button>
+        <button type="button" class="mobile-nav-item" data-mobile-scroll="contact"><i class="fa-solid fa-phone"></i> Aloqa</button>
+      </div>
+
+      <div class="mobile-nav-group">
+        <p class="mobile-group-title">Kategoriyalar bo‘yicha</p>
+        <button type="button" class="mobile-nav-item" data-filter-category="Sedan">Sedan</button>
+        <button type="button" class="mobile-nav-item" data-filter-category="Hatchback">Hatchback</button>
+        <button type="button" class="mobile-nav-item" data-filter-category="SUV">SUV</button>
+        <button type="button" class="mobile-nav-item" data-filter-category="Miniven">Miniven</button>
+        <button type="button" class="mobile-nav-item" data-filter-category="Oilaviy avtomobillar">Oilaviy avtomobillar</button>
+        <button type="button" class="mobile-nav-item" data-filter-category="Premium avtomobillar">Premium avtomobillar</button>
+      </div>
+
+      <div class="mobile-nav-group">
+        <p class="mobile-group-title">Shaxsiy kabinet</p>
+        <button type="button" class="mobile-nav-item" id="mobileProfileBtn"><i class="fa-regular fa-user"></i> Profil va ro‘yxatdan o‘tish</button>
+        <button type="button" class="mobile-nav-item" id="mobileFavoritesBtn"><i class="fa-regular fa-heart"></i> Sevimlilar</button>
+        <button type="button" class="mobile-nav-item" id="mobileCartBtn"><i class="fa-solid fa-cart-shopping"></i> Savatcha</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- 1. HERO BANNER -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-glow hero-glow-1"></div>
+          <div class="hero-glow hero-glow-2"></div>
+
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>O‘ZBEKISTONNING №1 AVTO MARKETPLEYS PLATFORMASI</span>
+            </div>
+            <h1 class="hero-title">UZ AUTO MARKET — O‘ZBEKISTON AVTOMOBILLARI BIR JOYDA!</h1>
+            <p class="hero-subtitle">Orzuingizdagi avtomobilni biz bilan toping! Chevrolet va Daewoo modellarining eng ishonchli, tekshirilgan va hamyonbop takliflari sizni kutmoqda.</p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-accent btn-lg" id="heroBrowseBtn">
+                <span>AVTOMOBILLARNI KO‘RISH</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button type="button" class="btn btn-glass btn-lg" id="heroDealsBtn">
+                <i class="fa-solid fa-bolt"></i>
+                <span>MAXSUS TAKLIFLAR</span>
+              </button>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat-item">
+                <strong>20+</strong>
+                <span>Mashhur modellar</span>
+              </div>
+              <div class="hero-stat-item">
+                <strong>100%</strong>
+                <span>Texnik tekshiruv</span>
+              </div>
+              <div class="hero-stat-item">
+                <strong>12 viloyat</strong>
+                <span>Tezkor yetkazish</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-car-stage">
+              <div class="hero-stage-badge">
+                <i class="fa-solid fa-crown"></i> Premium tanlov — Chevrolet Tahoe &amp; Malibu 2
+              </div>
+              <img
+                id="heroFeaturedImg"
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/2020_Chevrolet_Malibu_au_SIAM_2020.jpg/960px-2020_Chevrolet_Malibu_au_SIAM_2020.jpg"
+                alt="Zamonaviy Chevrolet avtomobili"
+                class="hero-car-img"
+              />
+              <div class="hero-floating-card hero-float-top">
+                <i class="fa-solid fa-star"></i>
+                <div>
+                  <strong>4.9 / 5.0</strong>
+                  <span>Mijozlar bahosi</span>
+                </div>
+              </div>
+              <div class="hero-floating-card hero-float-bottom">
+                <i class="fa-solid fa-shield-check"></i>
+                <div>
+                  <strong>Kafolatlangan sifat</strong>
+                  <span>Tezkor rasmiylashtirish</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AVTOMOBIL KATEGORIYALARI -->
+    <section class="section-block" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Qulay saralash</span>
+            <h2 class="section-title">Avtomobil kategoriyalari</h2>
+          </div>
+          <button type="button" class="section-link-btn" data-filter-category="all">
+            Barchasini ko‘rish <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MAXSUS TAKLIFLAR (CHEGIRMALAR) -->
+    <section class="section-block section-deals" id="deals">
+      <div class="container">
+        <div class="deals-banner-bar">
+          <div class="deals-title-group">
+            <span class="deals-flash-icon"><i class="fa-solid fa-bolt"></i></span>
+            <div>
+              <h2 class="section-title">Maxsus takliflar</h2>
+              <p class="section-desc">Cheklangan muddatli chegirmalar va foydali narxlar</p>
+            </div>
+          </div>
+          <div class="deals-timer" aria-label="Aksiya tugash vaqti">
+            <span class="timer-label">Aksiya tugashiga:</span>
+            <span class="timer-box" id="dealHours">11</span>:
+            <span class="timer-box" id="dealMinutes">45</span>:
+            <span class="timer-box" id="dealSeconds">30</span>
+          </div>
+        </div>
+        <div class="cars-grid cars-grid-4" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. ENG KO'P SOTILAYOTGAN AVTOMOBILLAR -->
+    <section class="section-block" id="bestsellers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Xit savdolar</span>
+            <h2 class="section-title">Eng ko‘p sotilayotgan avtomobillar</h2>
+          </div>
+          <button type="button" class="section-link-btn" data-scroll-target="catalog">
+            Katalogga o‘tish <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="cars-grid cars-grid-4" id="bestsellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. YANGI AVTOMOBILLAR -->
+    <section class="section-block section-tinted" id="new-cars">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">2024–2026 modellar</span>
+            <h2 class="section-title">Yangi avtomobillar</h2>
+          </div>
+          <button type="button" class="section-link-btn" id="sortNewestQuickBtn">
+            Yangi yil bo‘yicha saralash <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="cars-grid cars-grid-4" id="newCarsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. TAVSIYA ETILGAN AVTOMOBILLAR -->
+    <section class="section-block" id="recommended">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Ekspertlar tanlovi</span>
+            <h2 class="section-title">Tavsiya etilgan avtomobillar</h2>
+          </div>
+          <button type="button" class="section-link-btn" data-scroll-target="catalog">
+            Barcha modellar <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="cars-grid cars-grid-4" id="recommendedGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. MASHHUR AVTOMOBILLAR -->
+    <section class="section-block section-tinted" id="popular">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Eng yuqori reyting</span>
+            <h2 class="section-title">Mashhur avtomobillar</h2>
+          </div>
+          <button type="button" class="section-link-btn" data-scroll-target="catalog">
+            Ko‘proq ko‘rish <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="cars-grid cars-grid-4" id="popularGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. ASOSIY TO'LIQ AVTOMOBILLAR KATALOGI (20 TA MODEL + QIDIRUV + SARALASH) -->
+    <section class="section-block catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-top-panel">
+          <div>
+            <span class="section-kicker">To‘liq assortiment</span>
+            <h2 class="section-title">Barcha avtomobillar katalogi</h2>
+            <p class="section-desc">O‘zbekiston bozoridagi eng ommabop 20 ta avtomobil modeli. Saralang, solishtiring va tanlang.</p>
+          </div>
+          <div class="catalog-result-counter" id="catalogCounter">
+            Jami: <strong>20 ta</strong> avtomobil ko‘rsatilmoqda
+          </div>
+        </div>
+
+        <!-- Filter & Sort Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="category-pills" id="categoryFilterPills" role="tablist" aria-label="Kategoriya filtrlari">
+            <button type="button" class="cat-pill active" data-cat="all">Barchasi</button>
+            <button type="button" class="cat-pill" data-cat="Sedan">Sedan</button>
+            <button type="button" class="cat-pill" data-cat="Hatchback">Hatchback</button>
+            <button type="button" class="cat-pill" data-cat="SUV">SUV</button>
+            <button type="button" class="cat-pill" data-cat="Miniven">Miniven</button>
+            <button type="button" class="cat-pill" data-cat="Oilaviy avtomobillar">Oilaviy</button>
+            <button type="button" class="cat-pill" data-cat="Premium avtomobillar">Premium</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="select-group">
+              <label for="sortSelect"><i class="fa-solid fa-arrow-up-wide-short"></i> Saralash:</label>
+              <select id="sortSelect" class="filter-select">
+                <option value="default">Standart tartib</option>
+                <option value="price-asc">Eng arzon avtomobillar</option>
+                <option value="price-desc">Eng qimmat avtomobillar</option>
+                <option value="year-desc">Yangi avtomobillar (Yili: yangi → eski)</option>
+                <option value="year-asc">Ishlab chiqarilgan yili (eski → yangi)</option>
+                <option value="rating-desc">Reytingi yuqori</option>
+              </select>
+            </div>
+
+            <div class="select-group">
+              <label for="transmissionFilter"><i class="fa-solid fa-gears"></i> Transmissiya:</label>
+              <select id="transmissionFilter" class="filter-select">
+                <option value="all">Barchasi</option>
+                <option value="Avtomat">Avtomat</option>
+                <option value="Mexanika">Mexanika</option>
+              </select>
+            </div>
+
+            <button type="button" class="reset-filters-btn" id="resetFiltersBtn">
+              <i class="fa-solid fa-rotate-left"></i> Tozalash
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filter Banner -->
+        <div class="active-filters-bar hidden" id="activeFiltersBar"></div>
+
+        <!-- Catalog Grid -->
+        <div class="cars-grid cars-grid-4" id="mainCatalogGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="catalogEmptyState">
+          <div class="empty-state-icon"><i class="fa-solid fa-car-burst"></i></div>
+          <h3>Mos avtomobil topilmadi</h3>
+          <p>Qidiruv so‘rovi yoki tanlangan filtrlarga mos avtomobil mavjud emas. Barcha filtrlarni tozalab qayta urinib ko‘ring.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Barcha avtomobillarni ko‘rsatish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BIZ HAQIMIZDA (ABOUT & ADVANTAGES) -->
+    <section class="section-block about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-info">
+            <span class="section-kicker">Nega aynan biz?</span>
+            <h2 class="section-title">UZ AUTO MARKET haqida</h2>
+            <p class="about-lead">
+              <strong>UZ AUTO MARKET</strong> — O‘zbekiston bo‘ylab eng ommabop milliy va xalqaro Chevrolet hamda Daewoo avtomobillarini bir platformada jamlagan zamonaviy avto internet-do‘kon.
+            </p>
+            <p class="about-text">
+              Bizning maqsadimiz — xaridorlarga Uzum Market darajasidagi qulay interfeys, shaffof narxlar, aniq texnik ko‘rsatkichlar va tezkor buyurtma berish tajribasini taqdim etishdir.
+            </p>
+            <div class="about-features">
+              <div class="about-feature-card">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <div>
+                  <h4>To‘liq texnik pasport</h4>
+                  <p>Har bir avtomobilning ot kuchi, yoqilg‘i sarfi, yurgan masofasi va salon rasmlari aniq ko‘rsatilgan.</p>
+                </div>
+              </div>
+              <div class="about-feature-card">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <div>
+                  <h4>Shaffof narxlar so‘mda</h4>
+                  <p>Yashirin komissiyalarsiz, hamyonbop narxlar va maxsus mavsumiy chegirmalar.</p>
+                </div>
+              </div>
+              <div class="about-feature-card">
+                <i class="fa-solid fa-truck-fast"></i>
+                <div>
+                  <h4>O‘zbekiston bo‘ylab yetkazish</h4>
+                  <p>Toshkent, Samarqand, Buxoro, Farg‘ona, Namangan, Andijon va barcha hududlarga yetkazib berish.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-contact-card" id="contact">
+            <h3><i class="fa-solid fa-headset"></i> Biz bilan bog‘laning</h3>
+            <p>Avtomobil tanlashda yordam kerakmi? Mutaxassislarimizga savol qoldiring yoki qo‘ng‘iroq qiling.</p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <span>Call-markaz</span>
+                  <strong>+998 (71) 200-77-00</strong>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <span>Bosh ofis</span>
+                  <strong>Toshkent sh., Amir Temur shoh ko‘chasi, 108</strong>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                  <span>Ish vaqti</span>
+                  <strong>Har kuni: 09:00 — 21:00</strong>
+                </div>
+              </div>
+            </div>
+
+            <form class="quick-contact-form" id="quickContactForm">
+              <h4>Qayta qo‘ng‘iroq buyurtma qilish</h4>
+              <input type="text" id="contactName" placeholder="Ismingiz" required />
+              <input type="tel" id="contactPhone" placeholder="+998 90 123 45 67" required />
+              <textarea id="contactMsg" rows="2" placeholder="Qaysi avtomobil sizni qiziqtirmoqda?"></textarea>
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-paper-plane"></i> So‘rov yuborish
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <a href="#home" class="brand-logo footer-logo">
+            <span class="brand-icon"><i class="fa-solid fa-car-side"></i></span>
+            <span class="brand-text">
+              <span class="brand-title">UZ AUTO</span>
+              <span class="brand-sub">MARKET</span>
+            </span>
+          </a>
+          <p class="footer-about-text">
+            O‘zbekiston avtomobil bozori uchun yaratilgan zamonaviy va ishonchli premium avtomobil savdo platformasi.
+          </p>
+          <div class="social-links">
+            <a href="#contact" class="social-btn" data-info-modal="telegram" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#contact" class="social-btn" data-info-modal="instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#contact" class="social-btn" data-info-modal="facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sayt haqida</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-scroll-target="about">Biz haqimizda</button></li>
+            <li><button type="button" class="footer-link-btn" data-scroll-target="catalog">Avtomobillar katalogi</button></li>
+            <li><button type="button" class="footer-link-btn" data-scroll-target="deals">Maxsus takliflar</button></li>
+            <li><button type="button" class="footer-link-btn" data-scroll-target="categories">Kategoriyalar</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Xizmatlar</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-info-modal="diagnostics">Texnik diagnostika</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="installment">Muddatli to‘lov (Demo)</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="delivery">Viloyatlarga yetkazish</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="tradein">Trade-In xizmati</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Huquqiy ma'lumot</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-info-modal="terms">Foydalanish shartlari</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="privacy">Maxfiylik siyosati</button></li>
+            <li><button type="button" class="footer-link-btn" data-scroll-target="contact">Biz bilan bog‘lanish</button></li>
+          </ul>
+          <div class="footer-contact-mini">
+            <span><i class="fa-solid fa-envelope"></i> info@uzautomarket.uz</span>
+            <span><i class="fa-solid fa-phone"></i> +998 71 200 77 00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="creator-credit">SAYT YARATUVCHISI: NUMONOV MIRODIL</p>
+        <p class="copyright">© 2026 UZ AUTO MARKET. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. CAR DETAIL MODAL -->
+  <div class="modal-overlay" id="carDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailCarName">
+    <div class="modal-dialog modal-xl">
+      <button type="button" class="modal-close-btn" data-close-modal="carDetailModal" aria-label="Oynani yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="detail-modal-content" id="carDetailContent">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SHOPPING CART MODAL / DRAWER -->
+  <div class="modal-overlay" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header-bar">
+        <h3 id="cartModalTitle"><i class="fa-solid fa-cart-shopping"></i> Savatcha</h3>
+        <button type="button" class="modal-close-btn static-close" data-close-modal="cartModal" aria-label="Savatchani yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-scroll" id="cartModalBody"></div>
+      <div class="modal-footer-bar" id="cartModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- 3. FAVORITES MODAL -->
+  <div class="modal-overlay" id="favoritesModal" role="dialog" aria-modal="true" aria-labelledby="favoritesModalTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header-bar">
+        <h3 id="favoritesModalTitle"><i class="fa-solid fa-heart"></i> Sevimli avtomobillar</h3>
+        <button type="button" class="modal-close-btn static-close" data-close-modal="favoritesModal" aria-label="Sevimlilarni yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-scroll" id="favoritesModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 4. CHECKOUT / PURCHASE MODAL -->
+  <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header-bar">
+        <h3 id="checkoutModalTitle"><i class="fa-solid fa-bag-shopping"></i> Buyurtma berish</h3>
+        <button type="button" class="modal-close-btn static-close" data-close-modal="checkoutModal" aria-label="Buyurtma oynasini yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-scroll" id="checkoutModalBody">
+        <div class="demo-warning-box">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong>Demo buyurtma tizimi:</strong> Bu yerda haqiqiy moliyaviy to‘lov amalga oshirilmaydi va bank kartangizdan pul yechilmaydi. Buyurtma ma'lumotlari faqat demo sifatida brauzeringizda saqlanadi.
+          </div>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="form-group">
+            <label for="orderCarName">Avtomobil nomi</label>
+            <input type="text" id="orderCarName" readonly />
+          </div>
+
+          <div class="form-group">
+            <label for="orderCarPrice">Avtomobil narxi</label>
+            <input type="text" id="orderCarPrice" readonly class="price-readonly" />
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">Ism va familiya <span class="req">*</span></label>
+            <input type="text" id="customerName" placeholder="Masalan: Alisher Karimov" />
+            <span class="field-error" id="errCustomerName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Telefon raqami <span class="req">*</span></label>
+            <input type="tel" id="customerPhone" placeholder="+998 90 123 45 67" />
+            <span class="field-error" id="errCustomerPhone"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentType">To‘lov turi <span class="req">*</span></label>
+            <select id="paymentType">
+              <option value="">To‘lov turini tanlang...</option>
+              <option value="Naqd pul (Avtosalonda)">Naqd pul (Avtosalonda — Demo)</option>
+              <option value="Bank kartasi (Uzcard / Humo)">Bank kartasi (Uzcard / Humo — Demo)</option>
+              <option value="Muddatli to‘lov / Kredit">Muddatli to‘lov / Kredit (Demo)</option>
+              <option value="Bank o‘tkazmasi">Bank o‘tkazmasi (Demo)</option>
+            </select>
+            <span class="field-error" id="errPaymentType"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="orderNotes">Qo‘shimcha izoh</label>
+            <textarea id="orderNotes" rows="3" placeholder="Rangi, yetkazib berish manzili yoki qo‘shimcha savolingiz..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="confirmOrderBtn">
+            <i class="fa-solid fa-circle-check"></i> Buyurtmani tasdiqlash
+          </button>
+        </form>
+
+        <div class="order-success-box hidden" id="orderSuccessBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PROFILE / AUTH MODAL -->
+  <div class="modal-overlay" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header-bar">
+        <h3 id="profileModalTitle"><i class="fa-solid fa-user-shield"></i> Profil va ro‘yxatdan o‘tish</h3>
+        <button type="button" class="modal-close-btn static-close" data-close-modal="profileModal" aria-label="Profil oynasini yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-scroll" id="profileModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 6. INFO / POLICY MODAL -->
+  <div class="modal-overlay" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header-bar">
+        <h3 id="infoModalTitle"><i class="fa-solid fa-circle-info"></i> Ma'lumot</h3>
+        <button type="button" class="modal-close-btn static-close" data-close-modal="infoModal" aria-label="Yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-scroll" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- SCROLL TO TOP BUTTON -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Yuqoriga chiqish">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
